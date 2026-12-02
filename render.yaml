@@ -1,0 +1,14 @@
+# Render dashboard -> New -> Blueprint -> pick this repo.
+# You'll be asked for DATABASE_URL: paste your Neon connection string.
+services:
+  - type: web
+    name: hangout
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATABASE_URL # postgresql://...neon.tech/neondb?sslmode=require
+        sync: false
